@@ -1,0 +1,133 @@
+---
+title: Authentication
+description: Learn how to authenticate and authorize access to Aaron AI Documentation
+---
+
+## Overview
+
+Authentication is the foundation of secure access to Aaron AI Documentation. Our platform supports multiple authentication methods to fit different use cases and team requirements.
+
+<Callout kind="info">All API requests require authentication. Choose the method that best fits your integration needs.</Callout>
+
+## Authentication Methods
+
+Aaron AI Documentation offers flexible authentication options for different scenarios.
+
+<Tabs>
+  <Tab title="API Keys" icon="key">
+    Use API keys for programmatic access and integrations.
+
+    <Steps>
+      <Step title="Generate Key" icon="plus">
+        Navigate to Settings > API Keys and create a new key.
+      </Step>
+      <Step title="Set Permissions" icon="shield">
+        Configure read/write permissions for the key.
+      </Step>
+      <Step title="Use in Requests" icon="send">
+        Include the key in request headers: `Authorization: Bearer YOUR_API_KEY`.
+      </Step>
+    </Steps>
+
+    <CodeGroup tabs="cURL,JavaScript,Python">
+      ````bash
+      curl -H "Authorization: Bearer YOUR_API_KEY" \
+           https://api.aaron.ai/documents
+      ````
+      ````javascript
+const response = await fetch('/api/documents', {
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+});
+      ````
+      ````python
+import requests
+response = requests.get('/api/documents', 
+                       headers={'Authorization': 'Bearer YOUR_API_KEY'})
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="OAuth 2.0" icon="lock">
+    Implement OAuth 2.0 for user-based authentication and authorization.
+
+    <Expandable title="OAuth Flow" default-open="true">
+      Our OAuth implementation follows the standard authorization code flow with PKCE for enhanced security.
+    </Expandable>
+
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+// Initialize OAuth flow
+const oauth = new OAuth2Client({
+  clientId: 'your_client_id',
+  redirectUri: 'https://yourapp.com/callback'
+});
+      ````
+      ````python
+from oauthlib.oauth2 import WebApplicationClient
+client = WebApplicationClient('your_client_id')
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="JWT Tokens" icon="file-text">
+    Use JSON Web Tokens for stateless authentication in distributed systems.
+
+    <Callout kind="tip">JWT tokens are ideal for microservices architectures and server-to-server communication.</Callout>
+  </Tab>
+</Tabs>
+
+## User Management
+
+Manage user accounts and permissions within your organization.
+
+<ExpandableGroup>
+  <Expandable title="User Roles" default-open="true">
+    Assign roles to control access levels: Admin, Editor, Viewer.
+
+    | Role | Permissions |
+    |------|-------------|
+    | Admin | Full access to all documents and settings |
+    | Editor | Create, edit, and delete documents |
+    | Viewer | Read-only access to published documents |
+  </Expandable>
+  <Expandable title="Team Invitations" default-open="false">
+    Invite team members via email and assign appropriate roles.
+  </Expandable>
+  <Expandable title="SSO Integration" default-open="false">
+    Connect with enterprise SSO providers for seamless authentication.
+  </Expandable>
+</ExpandableGroup>
+
+## Security Best Practices
+
+Follow these guidelines to maintain secure access to your documentation.
+
+<Steps>
+  <Step title="Rotate Keys Regularly" icon="refresh-cw">
+    Change API keys every 90 days or immediately if compromised.
+  </Step>
+  <Step title="Use HTTPS" icon="lock">
+    Always use HTTPS for all API communications.
+  </Step>
+  <Step title="Implement Rate Limiting" icon="clock">
+    Monitor and limit API request rates to prevent abuse.
+  </Step>
+  <Step title="Audit Logs" icon="eye">
+    Review authentication logs regularly for suspicious activity.
+  </Step>
+</Steps>
+
+<Callout kind="alert">Never share API keys in public repositories or client-side code. Use environment variables or secure key management systems.</Callout>
+
+## Troubleshooting
+
+Common authentication issues and their solutions.
+
+| Issue | Solution |
+|-------|----------|
+| Invalid API Key | Verify the key is correct and not expired |
+| Permission Denied | Check user role and document permissions |
+| Token Expired | Refresh tokens or re-authenticate |
+| Rate Limit Exceeded | Implement exponential backoff in your client |
+
+<Expandable title="Debug Authentication" default-open="false">
+  Enable debug logging to troubleshoot authentication failures. Check headers, timestamps, and token validity.
+</Expandable>

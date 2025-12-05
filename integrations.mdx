@@ -1,0 +1,195 @@
+---
+title: Integrations
+description: Connect Aaron AI Documentation with your favorite tools and services
+---
+
+## Overview
+
+Integrations allow you to connect Aaron AI Documentation with external tools, automating workflows and keeping your documentation in sync.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="#github">
+    Sync documentation with code repositories and pull requests.
+  </Card>
+  <Card title="Slack" icon="message-square" href="#slack">
+    Get notifications and collaborate on documentation in Slack.
+  </Card>
+  <Card title="Jira" icon="file-text" href="#jira">
+    Link documentation to project tickets and issues.
+  </Card>
+</Columns>
+
+## GitHub Integration
+
+Connect your GitHub repositories to automatically update documentation when code changes.
+
+<Steps>
+  <Step title="Install GitHub App" icon="download">
+    Install the Aaron AI GitHub App from the GitHub Marketplace.
+  </Step>
+  <Step title="Select Repositories" icon="folder">
+    Choose which repositories to connect for documentation syncing.
+  </Step>
+  <Step title="Configure Webhooks" icon="webhook">
+    Set up webhooks to trigger documentation updates on push events.
+  </Step>
+  <Step title="Map Branches" icon="git-branch">
+    Map repository branches to documentation versions or environments.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Webhook Config,API Example">
+  ````json
+{
+  "url": "https://api.aaron.ai/webhooks/github",
+  "content_type": "json",
+  "secret": "your_webhook_secret",
+  "events": ["push", "pull_request"]
+}
+  ````
+  ````javascript
+// Sync documentation with GitHub
+const githubSync = {
+  repository: 'myorg/myrepo',
+  branch: 'main',
+  docsPath: 'docs/',
+  autoPublish: true
+};
+await enableGitHubSync(githubSync);
+  ````
+</CodeGroup>
+
+<Callout kind="tip">Use branch protection rules to ensure documentation is reviewed before publishing.</Callout>
+
+## Slack Integration
+
+Receive notifications and collaborate on documentation directly in Slack.
+
+<Tabs>
+  <Tab title="Notifications" icon="bell">
+    Get real-time updates on documentation changes and mentions.
+
+    <Expandable title="Notification Types" default-open="true">
+      - Document created, edited, or deleted
+      - New comments and mentions
+      - Version releases and updates
+      - Team member invitations
+    </Expandable>
+  </Tab>
+  <Tab title="Commands" icon="terminal">
+    Use Slack commands to quickly access and create documentation.
+
+    <CodeGroup tabs="Commands,Examples">
+      ````bash
+/docs search "authentication"
+/docs create "New API Guide"
+/docs link "DOC-123"
+      ````
+      ````javascript
+// Slack command examples
+/docs search authentication  // Find docs about auth
+/docs create New API Guide   // Create new document
+/docs link DOC-123          // Link to existing doc
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Channels" icon="hash">
+    Configure channel-specific integrations for different teams.
+  </Tab>
+</Tabs>
+
+## Jira Integration
+
+Link documentation to Jira issues and projects for better project management.
+
+<ExpandableGroup>
+  <Expandable title="Issue Linking" default-open="true">
+    Automatically link documentation to related Jira issues and vice versa.
+
+    <Steps>
+      <Step title="Connect Jira" icon="plug">
+        Authorize Aaron AI to access your Jira instance.
+      </Step>
+      <Step title="Map Projects" icon="folder">
+        Associate documentation spaces with Jira projects.
+      </Step>
+      <Step title="Enable Linking" icon="link">
+        Configure automatic linking based on issue keys or tags.
+      </Step>
+    </Steps>
+  </Expandable>
+  <Expandable title="Workflow Automation" default-open="false">
+    Trigger documentation updates based on Jira workflow transitions.
+  </Expandable>
+  <Expandable title="Reporting" default-open="false">
+    Generate reports on documentation coverage for projects and issues.
+  </Expandable>
+</ExpandableGroup>
+
+## API Integrations
+
+Build custom integrations using our REST API and webhooks.
+
+<CodeGroup tabs="Webhook Setup,API Client">
+  ````javascript
+// Set up webhook endpoint
+app.post('/webhooks/aaron', (req, res) => {
+  const { event, data } = req.body;
+  
+  switch(event) {
+    case 'document.updated':
+      updateExternalSystem(data);
+      break;
+    case 'comment.added':
+      notifyTeam(data);
+      break;
+  }
+  
+  res.sendStatus(200);
+});
+  ````
+  ````python
+# Python API client
+import requests
+
+class AaronClient:
+    def __init__(self, api_key):
+        self.api_key = api_key
+        self.base_url = 'https://api.aaron.ai'
+    
+    def get_documents(self):
+        headers = {'Authorization': f'Bearer {self.api_key}'}
+        response = requests.get(f'{self.base_url}/documents', headers=headers)
+        return response.json()
+  ````
+</CodeGroup>
+
+<Callout kind="info">Webhooks support HMAC signatures for security verification. Always validate webhook signatures in production.</Callout>
+
+## Third-Party Tools
+
+Connect with popular development and productivity tools.
+
+| Tool | Integration Type | Features |
+|------|------------------|----------|
+| Figma | Asset Sync | Import design assets and mockups |
+| Notion | Content Import | Migrate existing documentation |
+| Zapier | Automation | Create custom workflows |
+| Postman | API Docs | Sync API collections |
+| Miro | Diagram Import | Import flowcharts and diagrams |
+
+## Troubleshooting
+
+Common integration issues and solutions.
+
+<Expandable title="Connection Problems" default-open="false">
+  Verify API keys, permissions, and network connectivity. Check service status pages for outages.
+</Expandable>
+
+<Expandable title="Webhook Failures" default-open="false">
+  Ensure webhook endpoints are publicly accessible and return 200 status codes within 10 seconds.
+</Expandable>
+
+<Expandable title="Sync Delays" default-open="false">
+  Large repositories may take time to sync. Monitor progress in the integration dashboard.
+</Expandable>

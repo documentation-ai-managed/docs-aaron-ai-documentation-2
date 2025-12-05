@@ -1,0 +1,160 @@
+---
+title: Configuration
+description: Configure Aaron AI Documentation settings and customize your workspace
+---
+
+## Workspace Settings
+
+Configure your Aaron AI Documentation workspace to match your team's needs and branding.
+
+<Columns cols={2}>
+  <Card title="General Settings" icon="settings" href="#general">
+    Basic workspace configuration including name, description, and visibility settings.
+  </Card>
+  <Card title="Branding" icon="palette" href="#branding">
+    Customize colors, logos, and themes for your documentation site.
+  </Card>
+</Columns>
+
+## General Settings
+
+Set up the foundational aspects of your documentation workspace.
+
+<ExpandableGroup>
+  <Expandable title="Workspace Details" default-open="true">
+    Configure your workspace name, description, and default language.
+
+    <CodeGroup tabs="API,UI">
+      ````bash
+      curl -X PUT /api/workspace \
+           -H "Authorization: Bearer YOUR_API_KEY" \
+           -d '{"name": "My Team Docs", "description": "Internal documentation"}'
+      ````
+      ````javascript
+// Update workspace settings
+const settings = {
+  name: 'My Team Docs',
+  description: 'Internal documentation',
+  defaultLanguage: 'en'
+};
+await updateWorkspace(settings);
+      ````
+    </CodeGroup>
+  </Expandable>
+  <Expandable title="Visibility & Access" default-open="false">
+    Control who can access your documentation: public, private, or team-only.
+  </Expandable>
+  <Expandable title="Notifications" default-open="false">
+    Configure email and in-app notifications for document changes and comments.
+  </Expandable>
+</ExpandableGroup>
+
+## Branding
+
+Customize the appearance of your documentation to match your brand.
+
+<Tabs>
+  <Tab title="Colors" icon="palette">
+    Set primary and accent colors for your documentation site.
+
+    <Steps>
+      <Step title="Choose Brand Color" icon="droplet">
+        Select your primary brand color using hex codes or color picker.
+      </Step>
+      <Step title="Set Theme" icon="sun">
+        Configure light and dark mode color schemes.
+      </Step>
+      <Step title="Preview Changes" icon="eye">
+        Test your color choices across different pages and components.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Typography" icon="type">
+    Customize fonts and text styles for better readability.
+
+    <Callout kind="tip">Use sans-serif fonts for better screen readability in technical documentation.</Callout>
+  </Tab>
+  <Tab title="Layout" icon="layout">
+    Adjust sidebar, header, and content layout options.
+
+    <Expandable title="Responsive Design" default-open="true">
+      Ensure your documentation looks great on all devices with responsive layouts.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Advanced Configuration
+
+Fine-tune advanced settings for power users and large organizations.
+
+<ExpandableGroup>
+  <Expandable title="API Rate Limits" default-open="false">
+    Configure API request limits and throttling settings.
+
+    | Plan | Requests/Minute | Requests/Hour |
+    |------|-----------------|----------------|
+    | Free | 100 | 1,000 |
+    | Pro | 1,000 | 10,000 |
+    | Enterprise | 10,000 | 100,000 |
+  </Expandable>
+  <Expandable title="Custom Domains" default-open="false">
+    Set up custom domains for white-label documentation sites.
+  </Expandable>
+  <Expandable title="Integrations" default-open="false">
+    Connect with third-party tools like Slack, GitHub, and Jira.
+  </Expandable>
+</ExpandableGroup>
+
+## Environment Variables
+
+Configure environment-specific settings using variables.
+
+<CodeGroup tabs=".env,JavaScript">
+  ````bash
+# Environment configuration
+export AARON_API_KEY="your_api_key"
+export AARON_BASE_URL="https://api.aaron.ai"
+export AARON_WORKSPACE_ID="workspace_123"
+  ````
+  ````javascript
+// Load configuration
+const config = {
+  apiKey: process.env.AARON_API_KEY,
+  baseUrl: process.env.AARON_BASE_URL || 'https://api.aaron.ai',
+  workspaceId: process.env.AARON_WORKSPACE_ID
+};
+  ````
+</CodeGroup>
+
+<Callout kind="info">Environment variables take precedence over UI-configured settings and are ideal for CI/CD pipelines.</Callout>
+
+## Backup & Recovery
+
+Set up automated backups and recovery options for your documentation.
+
+<Steps>
+  <Step title="Enable Backups" icon="download">
+    Configure automatic daily backups to cloud storage.
+  </Step>
+  <Step title="Test Recovery" icon="refresh-cw">
+    Regularly test backup restoration to ensure data integrity.
+  </Step>
+  <Step title="Monitor Storage" icon="database">
+    Track backup storage usage and retention policies.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+Common configuration issues and solutions.
+
+| Issue | Solution |
+|-------|----------|
+| Settings not saving | Check user permissions and API connectivity |
+| Theme not applying | Clear browser cache and reload the page |
+| Integration failing | Verify API keys and webhook URLs |
+| Custom domain not working | Check DNS configuration and SSL certificates |
+
+<Expandable title="Reset to Defaults" default-open="false">
+  If configuration issues persist, reset workspace settings to defaults and reconfigure step by step.
+</Expandable>
